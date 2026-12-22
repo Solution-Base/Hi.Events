@@ -234,6 +234,8 @@ It prints a password once; give it to the organizer privately. When that person 
 
 **Connecting the two.** The **Buka Check-in** buttons in the dashboard appear by themselves, because `VITE_CHECKIN_APP_URL` points at `checkin.ekklesia.web.id`. For faster updates between the two, add a webhook in the settings of an event in the dashboard: address `https://checkin-api.ekklesia.web.id/hi/webhook`, events `attendee.created`, `attendee.updated`, `attendee.cancelled`, `checkin.created` and `checkin.deleted`. Without it the check-in app still refreshes every 30 seconds while an event is open on a phone.
 
+**Kit Promosi.** A live event also shows a **Buka Kit Promosi** button. It opens the pictures and the WhatsApp text of that event on the Ekklesia site (`VITE_EKKLESIA_SITE_URL`, which is `https://` and `DOMAIN`). The site answers "not found" until it shows the event: its organizer is verified and a date is coming.
+
 **Test the email.** Register for a test event with a Gmail address. In Gmail open the message, choose **Show original**, and look for **SPF: PASS**, **DKIM: PASS** and **DMARC: PASS**. If one fails, see the list at the end.
 
 **Free alarm.** A free uptime monitor (for example UptimeRobot) that opens `https://dashboard.ekklesia.web.id` and `https://checkin-api.ekklesia.web.id/health` every five minutes tells you by email when something is down.
@@ -361,7 +363,7 @@ Everything you set is in `docs/server/.env`. The Compose file fills in the rest 
 | `APP_DISABLE_REGISTRATION` | `true` closes open sign-up in the dashboard. |
 | `PRIVACY_POLICY_URL_ID`, `PRIVACY_POLICY_URL_EN` | Privacy Policy links in the check-in app's registration form and guardian email. |
 
-Two things are fixed by design. The dashboard's language is Indonesian by default; people switch to English from their profile, and there is no setting for the default. The address behind the **Buka Check-in** buttons (`VITE_CHECKIN_APP_URL`) is made from `DOMAIN` by the Compose file.
+Two things are fixed by design. The dashboard's language is Indonesian by default; people switch to English from their profile, and there is no setting for the default. The addresses behind the **Buka Check-in** buttons (`VITE_CHECKIN_APP_URL`) and the **Buka Kit Promosi** button (`VITE_EKKLESIA_SITE_URL`) are made from `DOMAIN` by the Compose file.
 
 To change a setting: edit `.env`, then run `docker compose up -d` in `docs/server`. Changing `DOMAIN`, or the three lines in `/opt/ekklesia/checkin-fe/.env`, also needs `docker compose build checkin-fe` first.
 
