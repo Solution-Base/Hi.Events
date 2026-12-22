@@ -49,6 +49,7 @@ services:
             VITE_STRIPE_PUBLISHABLE_KEY: '${STRIPE_PUBLIC_KEY:-}'
             VITE_APP_NAME: 'Ekklesia'
             VITE_CHECKIN_APP_URL: 'https://checkin.example.test'
+            VITE_EKKLESIA_SITE_URL: 'https://ekklesia.example.test'
             VITE_TOS_URL: 'https://legal.example.test/terms'
             VITE_PRIVACY_URL: 'https://legal.example.test/privacy'
             VITE_ORGANIZER_TERMS_URL: 'https://legal.example.test/organizer'
